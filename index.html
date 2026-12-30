@@ -122,6 +122,12 @@
       color: var(--text);
     }
 
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: not-allowed;
+    }
+
     textarea {
       min-height: 60px;
       resize: vertical;
@@ -354,7 +360,7 @@
       <div class="meta-grid">
         <div class="field">
           <label for="pelayananNama">Pelayanan</label>
-          <input type="text" id="pelayananNama" placeholder="Kosongkan untuk ......" />
+          <input type="text" id="pelayananNama" placeholder="Diisi jenis pelayanan/ program" />
         </div>
         <div class="field">
           <label for="instansi">Instansi</label>
@@ -362,7 +368,7 @@
         </div>
         <div class="field">
           <label for="tahunRuk">Tahun RUK</label>
-          <input type="text" id="tahunRuk" placeholder="Kosongkan untuk ......" />
+          <input type="text" id="tahunRuk" value="2027" readonly />
         </div>
         <div class="field">
           <label for="tempatTanggal">Tempat &amp; Tanggal</label>
@@ -421,7 +427,7 @@
         <div class="doc-title" id="previewTitle">
           RENCANA USULAN KEGIATAN (RUK) PELAYANAN ......<br />
           PUSKESMAS KEPULAUAN SERIBU UTARA<br />
-          TAHUN......
+          TAHUN 2027
         </div>
 
         <table class="ruk-table">
@@ -650,13 +656,13 @@
       const pelayananRaw = pelayananInput.value.trim();
       const pelayananText = pelayananRaw ? pelayananRaw.toUpperCase() : '......';
       const instansi = instansiInput.value.trim() || 'PUSKESMAS KEPULAUAN SERIBU UTARA';
-      const tahunRaw = tahunRukInput.value.trim();
-      const tahunBaris = tahunRaw ? `TAHUN ${escapeHtml(tahunRaw)}` : 'TAHUN......';
+      const tahun = '2027';
+      tahunRukInput.value = tahun;
 
       previewTitle.innerHTML =
         `RENCANA USULAN KEGIATAN (RUK) PELAYANAN ${escapeHtml(pelayananText)}<br />` +
         `${escapeHtml(instansi.toUpperCase())}<br />` +
-        `${tahunBaris}`;
+        `TAHUN ${escapeHtml(tahun)}`;
 
       document.getElementById('ttdTempatTanggal').textContent =
         tempatTanggalInput.value.trim() || 'Jakarta, ....';
@@ -696,7 +702,7 @@
 
     addRowBtn.addEventListener('click', () => createRowCard());
     [
-      pelayananInput, instansiInput, tahunRukInput, tempatTanggalInput,
+      pelayananInput, instansiInput, tempatTanggalInput,
       jabatanKiriInput, namaKiriInput, nipKiriInput,
       jabatanKananInput, namaKananInput, nipKananInput
     ].forEach(el => el.addEventListener('input', refreshIndicesAndPreview));
