@@ -190,37 +190,52 @@
       background: #fef2f2;
     }
 
+    /* Pratinjau kertas A4 Landscape */
+    .preview-shell {
+      background: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
     .preview-wrapper {
+      width: 297mm;
+      max-width: 100%;
+      margin: 0 auto;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      overflow-x: auto;
+      border-radius: 8px;
+      padding: 12mm 10mm;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
 
     .doc-title {
       text-align: center;
       font-weight: bold;
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 12px;
       text-transform: uppercase;
     }
 
+    /* Autofit tepat 100% lebar A4 Landscape */
     table.ruk-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.5px;
-      line-height: 1.35;
+      table-layout: fixed;
+      font-size: 8.5px;
+      line-height: 1.3;
     }
 
     table.ruk-table th,
     table.ruk-table td {
       border: 1px solid #000;
-      padding: 5px 6px;
+      padding: 4px 4px;
       vertical-align: top;
       text-align: left;
-      word-break: break-word;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
     }
 
     table.ruk-table th {
@@ -228,21 +243,23 @@
       text-align: center;
       font-weight: bold;
       vertical-align: middle;
+      white-space: normal;
     }
 
     table.ruk-table tr.col-num td {
       text-align: center;
       font-weight: bold;
       background: #f1f5f9;
+      padding: 3px 2px;
     }
 
     .ttd-section {
-      margin-top: 28px;
+      margin-top: 24px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      font-size: 12px;
-      line-height: 1.45;
+      gap: 40px;
+      font-size: 11px;
+      line-height: 1.4;
     }
 
     .ttd-box {
@@ -250,7 +267,7 @@
     }
 
     .ttd-space {
-      height: 68px;
+      height: 58px;
     }
 
     .ttd-name {
@@ -274,9 +291,20 @@
       .no-print {
         display: none !important;
       }
-      .preview-wrapper {
-        border: none;
+      .preview-shell {
+        background: #fff;
         padding: 0;
+        border-radius: 0;
+      }
+      .preview-wrapper {
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      table.ruk-table {
+        font-size: 8pt;
       }
       table.ruk-table th {
         background: #cbd5e1 !important;
@@ -293,7 +321,7 @@
   <div class="container">
     <div class="panel no-print">
       <h1>Form Pembuatan Rencana Usulan Kegiatan (RUK)</h1>
-      <p class="subtitle">Puskesmas Kepulauan Seribu Utara — Rekap &amp; Cetak Rencana Usulan Kegiatan</p>
+      <p class="subtitle">Puskesmas Kepulauan Seribu Utara — Rekap &amp; Cetak Rencana Usulan Kegiatan (Autofit A4 Landscape)</p>
 
       <div class="meta-grid">
         <div class="field">
@@ -356,67 +384,69 @@
       </div>
     </div>
 
-    <div class="preview-wrapper">
-      <div class="doc-title" id="previewTitle">
-        RENCANA USULAN KEGIATAN (RUK)<br />
-        PUSKESMAS KEPULAUAN SERIBU UTARA<br />
-        TAHUN ....
-      </div>
-
-      <table class="ruk-table">
-        <thead>
-          <tr>
-            <th style="width: 34px;">No</th>
-            <th style="width: 72px;">KLASTER</th>
-            <th style="width: 92px;">JENIS UPAYA</th>
-            <th style="width: 95px;">KEGIATAN</th>
-            <th style="width: 95px;">TUJUAN KEGIATAN</th>
-            <th style="width: 85px;">SASARAN</th>
-            <th style="width: 68px;">TARGET</th>
-            <th style="width: 85px;">PJ</th>
-            <th style="width: 95px;">KEBUTUHAN SUMBER DAYA</th>
-            <th style="width: 115px;">RINCIAN ANGGARAN</th>
-            <th style="width: 78px;">SUMBER ANGGARAN</th>
-            <th style="width: 85px;">LINTAS SEKTOR</th>
-            <th style="width: 88px;">INDIKATOR OUTPUT</th>
-            <th style="width: 88px;">INDIKATOR OUTCOME</th>
-          </tr>
-          <tr class="col-num">
-            <td>1</td>
-            <td>2</td>
-            <td>3</td>
-            <td>4</td>
-            <td>5</td>
-            <td>6</td>
-            <td>7</td>
-            <td>8</td>
-            <td>9</td>
-            <td>10</td>
-            <td>11</td>
-            <td>12</td>
-            <td>13</td>
-            <td>14</td>
-          </tr>
-        </thead>
-        <tbody id="previewBody"></tbody>
-      </table>
-
-      <div class="ttd-section" id="previewTtd">
-        <div class="ttd-box">
-          <div style="visibility:hidden;">.</div>
-          <div>Mengetahui,</div>
-          <div id="ttdJabatanKiri">Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara</div>
-          <div class="ttd-space"></div>
-          <div class="ttd-name" id="ttdNamaKiri">Ika Puspita Sari</div>
-          <div class="ttd-nip" id="ttdNipKiri">NIP. 198111062008012014</div>
+    <div class="preview-shell">
+      <div class="preview-wrapper">
+        <div class="doc-title" id="previewTitle">
+          RENCANA USULAN KEGIATAN (RUK)<br />
+          PUSKESMAS KEPULAUAN SERIBU UTARA<br />
+          TAHUN ....
         </div>
-        <div class="ttd-box">
-          <div id="ttdTempatTanggal"></div>
-          <div style="visibility:hidden;">.</div>
-          <div id="ttdJabatanKanan"></div>
-          <div class="ttd-space"></div>
-          <div class="ttd-name" id="ttdNamaKanan"></div>
-          <div class="ttd-nip" id="ttdNipKanan"></div>
+
+        <table class="ruk-table">
+          <thead>
+            <tr>
+              <th style="width: 3%;">No</th>
+              <th style="width: 6%;">KLASTER</th>
+              <th style="width: 7%;">JENIS UPAYA</th>
+              <th style="width: 9%;">KEGIATAN</th>
+              <th style="width: 9%;">TUJUAN KEGIATAN</th>
+              <th style="width: 7%;">SASARAN</th>
+              <th style="width: 5%;">TARGET</th>
+              <th style="width: 6%;">PJ</th>
+              <th style="width: 9%;">KEBUTUHAN SUMBER DAYA</th>
+              <th style="width: 10%;">RINCIAN ANGGARAN</th>
+              <th style="width: 6%;">SUMBER ANGGARAN</th>
+              <th style="width: 7%;">LINTAS SEKTOR</th>
+              <th style="width: 8%;">INDIKATOR OUTPUT</th>
+              <th style="width: 8%;">INDIKATOR OUTCOME</th>
+            </tr>
+            <tr class="col-num">
+              <td>1</td>
+              <td>2</td>
+              <td>3</td>
+              <td>4</td>
+              <td>5</td>
+              <td>6</td>
+              <td>7</td>
+              <td>8</td>
+              <td>9</td>
+              <td>10</td>
+              <td>11</td>
+              <td>12</td>
+              <td>13</td>
+              <td>14</td>
+            </tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+
+        <div class="ttd-section" id="previewTtd">
+          <div class="ttd-box">
+            <div style="visibility:hidden;">.</div>
+            <div>Mengetahui,</div>
+            <div id="ttdJabatanKiri">Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara</div>
+            <div class="ttd-space"></div>
+            <div class="ttd-name" id="ttdNamaKiri">Ika Puspita Sari</div>
+            <div class="ttd-nip" id="ttdNipKiri">NIP. 198111062008012014</div>
+          </div>
+          <div class="ttd-box">
+            <div id="ttdTempatTanggal">Jakarta, ....</div>
+            <div style="visibility:hidden;">.</div>
+            <div id="ttdJabatanKanan">Penanggung Jawab Program / Layanan</div>
+            <div class="ttd-space"></div>
+            <div class="ttd-name" id="ttdNamaKanan">..............................................</div>
+            <div class="ttd-nip" id="ttdNipKanan">NIP. ..............................................</div>
+          </div>
         </div>
       </div>
     </div>
@@ -474,9 +504,9 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatNip(nip) {
+    function formatNip(nip, fallback = '') {
       const cleaned = String(nip || '').trim();
-      if (!cleaned) return '';
+      if (!cleaned) return fallback;
       return /^nip\.?/i.test(cleaned) ? cleaned : `NIP. ${cleaned}`;
     }
 
@@ -587,13 +617,21 @@
         `${escapeHtml(instansi.toUpperCase())}<br />` +
         `TAHUN ${escapeHtml(tahun)}`;
 
-      document.getElementById('ttdTempatTanggal').textContent = tempatTanggalInput.value.trim();
-      document.getElementById('ttdJabatanKiri').textContent = jabatanKiriInput.value.trim();
-      document.getElementById('ttdNamaKiri').textContent = namaKiriInput.value.trim();
-      document.getElementById('ttdNipKiri').textContent = formatNip(nipKiriInput.value);
-      document.getElementById('ttdJabatanKanan').textContent = jabatanKananInput.value.trim();
-      document.getElementById('ttdNamaKanan').textContent = namaKananInput.value.trim();
-      document.getElementById('ttdNipKanan').textContent = formatNip(nipKananInput.value);
+      document.getElementById('ttdTempatTanggal').textContent =
+        tempatTanggalInput.value.trim() || 'Jakarta, ....';
+      document.getElementById('ttdJabatanKiri').textContent =
+        jabatanKiriInput.value.trim() || 'Kepala Satuan Pelaksana UKM Puskesmas Kepulauan Seribu Utara';
+      document.getElementById('ttdNamaKiri').textContent =
+        namaKiriInput.value.trim() || 'Ika Puspita Sari';
+      document.getElementById('ttdNipKiri').textContent =
+        formatNip(nipKiriInput.value, 'NIP. 198111062008012014');
+
+      document.getElementById('ttdJabatanKanan').textContent =
+        jabatanKananInput.value.trim() || 'Penanggung Jawab Program / Layanan';
+      document.getElementById('ttdNamaKanan').textContent =
+        namaKananInput.value.trim() || '..............................................';
+      document.getElementById('ttdNipKanan').textContent =
+        formatNip(nipKananInput.value, 'NIP. ..............................................');
 
       previewBody.innerHTML = cards.map((card, idx) => `
         <tr>
